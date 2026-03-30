@@ -1,0 +1,228 @@
+// 太空主题变量
+:root {
+  // 暗色主题颜色
+  --space-primary: #667eea;
+  --space-secondary: #764ba2;
+  --space-accent: #f093fb;
+  
+  --space-bg-dark: #0c0c1d;
+  --space-bg-medium: #1a1a2e;
+  --space-bg-light: #16213e;
+  
+  --space-text-primary: #ffffff;
+  --space-text-secondary: #a0a0b0;
+  --space-text-muted: #6c6c7a;
+  
+  --space-border: rgba(255, 255, 255, 0.1);
+  --space-shadow: rgba(0, 0, 0, 0.3);
+  
+  // 渐变
+  --space-gradient: linear-gradient(135deg, var(--space-primary), var(--space-secondary));
+  --space-gradient-accent: linear-gradient(135deg, var(--space-accent), var(--space-secondary));
+}
+
+// 浅色主题变量
+.light {
+  --space-primary: #4f46e5;
+  --space-secondary: #7c3aed;
+  --space-accent: #ec4899;
+  
+  --space-bg-dark: #f8fafc;
+  --space-bg-medium: #f1f5f9;
+  --space-bg-light: #e2e8f0;
+  
+  --space-text-primary: #1e293b;
+  --space-text-secondary: #475569;
+  --space-text-muted: #64748b;
+  
+  --space-border: rgba(0, 0, 0, 0.1);
+  --space-shadow: rgba(0, 0, 0, 0.1);
+}
+
+// 全局样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--space-bg-dark);
+  color: var(--space-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+// 太空主题动画
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-animation {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.twinkle-animation {
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+// 太空效果类
+.space-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--space-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px var(--space-shadow);
+    border-color: var(--space-primary);
+  }
+}
+
+.space-button {
+  background: var(--space-gradient);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px var(--space-shadow);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// 响应式设计
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-bg-medium);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--space-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--space-secondary);
+}
+
+// Element Plus 主题定制
+.el-button--primary {
+  background: var(--space-gradient) !important;
+  border: none !important;
+  
+  &:hover {
+    background: var(--space-gradient-accent) !important;
+    transform: translateY(-1px);
+  }
+}
+
+.el-dialog {
+  background: var(--space-bg-medium) !important;
+  border: 1px solid var(--space-border) !important;
+  border-radius: 12px !important;
+  
+  .el-dialog__header {
+    background: var(--space-bg-dark) !important;
+    border-bottom: 1px solid var(--space-border) !important;
+    color: var(--space-text-primary) !important;
+  }
+  
+  .el-dialog__body {
+    color: var(--space-text-primary) !important;
+  }
+}
+
+.el-input {
+  .el-input__wrapper {
+    background: var(--space-bg-light) !important;
+    border: 1px solid var(--space-border) !important;
+    
+    &:hover {
+      border-color: var(--space-primary) !important;
+    }
+  }
+  
+  .el-input__inner {
+    color: var(--space-text-primary) !important;
+  }
+}
+
+// 加载动画
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--space-border);
+  border-top: 4px solid var(--space-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

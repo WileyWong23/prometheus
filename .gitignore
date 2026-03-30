@@ -1,0 +1,129 @@
+# 依赖包
+node_modules/
+frontend/node_modules/
+backend/venv/
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.egg-info/
+backend/*.egg
+
+# 日志文件
+*.log
+logs/
+backend/logs/
+frontend/logs/
+
+# 环境配置文件
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.example*
+
+# IDE 文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 构建产物
+dist/
+build/
+frontend/dist/
+backend/build/
+*.pyc
+*.pyo
+
+# 缓存文件
+.cache/
+.parcel-cache/
+.vite/
+.nuxt/
+.npm
+.npmrc
+.yarn/
+.pnp.*
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/
+sqlite.db
+
+# 测试文件
+coverage/
+*.lcov
+
+# 临时文件
+tmp/
+temp/
+backend/tmp/
+frontend/tmp/
+
+# 上传文件
+uploads/
+backend/uploads/
+static/uploads/
+media/
+
+# Docker相关
+.docker/
+
+# 系统文件
+*.pid
+*.pid.lock
+
+# 部署相关
+*.tar.gz
+*.zip
+
+# Python 特定
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# TypeScript 特定
+*.tsbuildinfo
+
+# Vue 特定
+*.vue.ts
+*.vue.js
+
+# 备份文件
+*.bak
+*.backup
+
+# 包管理器文件
+yarn-error.log
+package-lock.json
+npm-debug.log*
+
+# 本地配置
+local_settings.py
+local_config.py
+
+# 证书文件
+*.pem
+*.key
+*.crt
+
+# 文档生成文件
+docs/_build/
+
+# Git 相关
+.git/
+.gitattributes
+.gitkeep
+
+# 其他
+*.tgz
+*.tar
